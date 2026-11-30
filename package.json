@@ -44,5 +44,11 @@
     "eslint-config-next": "^15.5.29",
     "tailwindcss": "4.1.11",
     "typescript": "^5.9.3"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20.19 <23"
   }
 }
