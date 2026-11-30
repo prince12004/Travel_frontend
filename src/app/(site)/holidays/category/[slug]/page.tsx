@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const match = await findCategory((await params).slug);
   if (!match) return {};
   const { category } = match;
-  return pageMetadata({ title: `${category.name} Holiday Packages`, description: category.description || `${category.name} holiday packages.`, path: `/holidays/category/${category.slug}`, image: category.image ?? undefined, seo: category.seo });
+  return pageMetadata({ title: /holidays?$/i.test(category.name) ? `${category.name} Packages` : `${category.name} Holiday Packages`, description: category.description || `${category.name} holiday packages.`, path: `/holidays/category/${category.slug}`, image: category.image ?? undefined, seo: category.seo });
 }
 
 /** A package category page (Admin → Categories): its packages, with its subcategories as filters. */
@@ -42,7 +42,7 @@ export default async function CategoryPage({ params }: Props) {
   return (
     <>
       <SeoSchema seo={category.seo} />
-      <PageHero title={`${category.name} Holidays`} subtitle={category.description ?? undefined} image={category.image} crumbs={crumbs} compact>
+      <PageHero title={/holidays?$/i.test(category.name) ? category.name : `${category.name} Holidays`} subtitle={category.description ?? undefined} image={category.image} crumbs={crumbs} compact>
         {category.children.length > 0 && (
           <ul className="mt-6 flex flex-wrap gap-2">
             {category.children.map((child) => <li key={child.slug}><Link href={`/holidays/category/${child.slug}`} className="inline-flex h-9 items-center rounded-md border border-current/30 px-3 text-sm font-semibold hover:border-accent hover:text-accent">{child.name}</Link></li>)}

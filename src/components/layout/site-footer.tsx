@@ -3,6 +3,7 @@
 import type { FooterColumn, SiteSettings, SocialLink } from "@travel/types";
 import { Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
+import { cn } from "@/lib/utils";
 import { Logo } from "./logo";
 
 const socialPaths: Record<SocialLink["network"], string> = {
@@ -15,10 +16,21 @@ const socialPaths: Record<SocialLink["network"], string> = {
 
 const paymentMethods = ["VISA", "Mastercard", "RuPay", "UPI", "Amex", "Net Banking"];
 
+/** Desktop grid: the brand block plus one track per column (Admin allows up to six). */
+const GRID: Record<number, string> = {
+  0: "lg:grid-cols-1",
+  1: "lg:grid-cols-[1.7fr_1fr]",
+  2: "lg:grid-cols-[1.7fr_repeat(2,1fr)]",
+  3: "lg:grid-cols-[1.7fr_repeat(3,1fr)]",
+  4: "lg:grid-cols-[1.7fr_repeat(4,1fr)]",
+  5: "lg:grid-cols-[1.4fr_repeat(5,1fr)]",
+  6: "lg:grid-cols-[1.2fr_repeat(6,1fr)]",
+};
+
 export function SiteFooter({ site, columns }: { site: SiteSettings; columns: FooterColumn[] }) {
   return (
     <footer className="bg-brand-deep text-on-dark-muted print:hidden">
-      <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.7fr_1fr_1fr_1fr_1fr] lg:gap-8 lg:py-16">
+      <div className={cn("container-page grid gap-10 py-14 sm:grid-cols-2 lg:gap-8 lg:py-16", GRID[Math.min(columns.length, 6)])}>
         <div className="sm:col-span-2 lg:col-span-1">
           <Logo site={site} tone="dark" />
           <p className="mt-5 max-w-sm text-sm leading-relaxed">{site.description}</p>
