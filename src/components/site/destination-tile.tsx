@@ -13,7 +13,7 @@ export function DestinationTile({ destination, href = `/destinations/${destinati
       <span className="absolute inset-x-0 bottom-0 p-4 text-on-dark">
         <span className="block font-display text-2xl font-semibold leading-tight">{destination.name}</span>
         <span className="mt-0.5 block text-sm text-on-dark/85">{destination.tagline}</span>
-        <span className="mt-2 block text-sm">From <strong className="font-bold tabular-nums">{formatInr(destination.startingPrice)}</strong></span>
+        {destination.startingPrice > 0 && <span className="mt-2 block text-sm">From <strong className="font-bold tabular-nums">{formatInr(destination.startingPrice)}</strong></span>}
       </span>
     </Link>
   );

@@ -18,7 +18,7 @@ function DestinationCard({ destination }: { destination: Destination }) {
       href={`/destinations/${destination.slug}`}
       whileHover={{ y: -4 }}
       transition={{ duration: 0.2 }}
-      aria-label={`Explore ${destination.name} holidays, from ${formatInr(destination.startingPrice)}`}
+      aria-label={`Explore ${destination.name} holidays${destination.startingPrice > 0 ? `, from ${formatInr(destination.startingPrice)}` : ""}`}
       className="group relative aspect-[3/4] w-[62vw] max-w-[260px] shrink-0 snap-start overflow-hidden rounded-lg bg-surface text-left shadow-card sm:w-[240px] lg:w-auto lg:max-w-none"
     >
       <Image src={destination.image} alt="" fill sizes="(max-width: 1024px) 260px, 25vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
@@ -27,7 +27,7 @@ function DestinationCard({ destination }: { destination: Destination }) {
       <span className="absolute inset-x-0 bottom-0 p-4 text-on-dark">
         <span className="block font-display text-2xl font-semibold leading-tight">{destination.name}</span>
         <span className="mt-0.5 block text-sm text-on-dark/85">{destination.tagline}</span>
-        <span className="mt-2 block text-sm">From <strong className="font-bold tabular-nums">{formatInr(destination.startingPrice)}</strong></span>
+        {destination.startingPrice > 0 && <span className="mt-2 block text-sm">From <strong className="font-bold tabular-nums">{formatInr(destination.startingPrice)}</strong></span>}
       </span>
     </MotionLink>
   );

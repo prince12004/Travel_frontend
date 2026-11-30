@@ -63,7 +63,7 @@ export default async function DestinationPage({ params }: Props) {
               <div className="flex gap-3 p-4"><CalendarDays className="size-5 text-brand" aria-hidden /><div><dt className="text-xs text-ink-muted">Best time to visit</dt><dd className="font-semibold">{destination.bestTime}</dd></div></div>
               <div className="flex gap-3 p-4"><Clock className="size-5 text-brand" aria-hidden /><div><dt className="text-xs text-ink-muted">Ideal trip length</dt><dd className="font-semibold">{destination.idealDuration}</dd></div></div>
               <div className="flex gap-3 p-4"><Globe2 className="size-5 text-brand" aria-hidden /><div><dt className="text-xs text-ink-muted">Country</dt><dd className="font-semibold">{destination.country}</dd></div></div>
-              <div className="p-4"><dt className="text-xs text-ink-muted">Holidays from</dt><dd className="text-xl font-bold">{formatInr(destination.startingPrice)} <span className="text-xs font-normal text-ink-muted">per person</span></dd></div>
+              {destination.startingPrice > 0 && <div className="p-4"><dt className="text-xs text-ink-muted">Holidays from</dt><dd className="text-xl font-bold">{formatInr(destination.startingPrice)} <span className="text-xs font-normal text-ink-muted">per person</span></dd></div>}
             </dl>
             <MapEmbed coordinates={destination.coordinates} label={destination.name} zoom={0.6} />
           </aside>
