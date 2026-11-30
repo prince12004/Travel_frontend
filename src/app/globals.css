@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+/*
+ * COLOUR SYSTEM: the only place brand colours are defined.
+ * PROVISIONAL until the client's colour screenshot is supplied.
+ * Replace the values in :root and every section follows, so no
+ * component ever holds a raw hex value.
+ */
+:root {
+  --brand: #0b4f5c; /* primary: links, active states, icons */
+  --brand-hover: #083f4a;
+  --brand-deep: #06303a; /* announcement bar, dark sections, footer */
+  --brand-soft: #e6f0f1; /* tinted backgrounds, selected states */
+  --accent: #f4a51c; /* primary CTA only */
+  --accent-hover: #e2940c;
+  --accent-ink: #1d1503; /* text on accent */
+  --canvas: #ffffff;
+  --surface: #f5f7f7; /* alternate section background */
+  --ink: #12252b;
+  --ink-muted: #566a70;
+  --line: #dde4e5;
+  --on-dark: #ffffff;
+  --on-dark-muted: #b5c9cd;
+  --line-dark: #1f4a54;
+  --danger: #b42318;
+  --star: #f4a51c;
+}
+
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-soft: var(--brand-soft);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-on-dark: var(--on-dark);
+  --color-on-dark-muted: var(--on-dark-muted);
+  --color-line-dark: var(--line-dark);
+  --color-danger: var(--danger);
+  --color-star: var(--star);
+
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), Georgia, serif;
+
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --radius-lg: 8px;
+
+  --shadow-card: 0 1px 2px rgb(18 37 43 / 0.06), 0 8px 24px -12px rgb(18 37 43 / 0.16);
+  --shadow-panel: 0 2px 6px rgb(18 37 43 / 0.08), 0 28px 60px -20px rgb(18 37 43 / 0.34);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+  }
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Same width as the header bar, so every section lines up with the logo and the login button. */
+@utility container-page {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 16px;
+  @media (width >= 48rem) {
+    padding-inline: 32px;
+  }
+}
+
+/* Lets a carousel run to the screen edge while its first card lines up with the page content. */
+@utility rail-bleed {
+  --gutter: 16px;
+  --edge: max(var(--gutter), calc((100vw - 1440px) / 2 + var(--gutter)));
+  margin-inline: calc(var(--edge) * -1);
+  padding-inline: var(--edge);
+  scroll-padding-inline-start: var(--edge);
+  @media (width >= 48rem) {
+    --gutter: 32px;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
